@@ -9,7 +9,7 @@ package org.lineageos.setupwizard.settings
 import android.content.Context
 import android.os.Bundle
 import android.os.UserHandle
-import android.text.TextUtils
+import com.google.android.setupcompat.util.ResultCodes.RESULT_SKIP
 import lineageos.hardware.LineageHardwareManager
 import lineageos.providers.LineageSettings
 import org.lineageos.setupwizard.DISABLE_NAV_KEYS
@@ -21,16 +21,15 @@ class LineageSettingsActivity : BaseSetupWizardActivity() {
 
     private val navKeysItem by lazy { toggle(R.id.nav_keys_item) }
 
-    private var supportsKeyDisabler = false
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val osName = getString(R.string.os_name)
-        setDescriptionText(buildDescription(osName))
+        // the hardware keys option is the only one on this page
+        if (!isKeyDisablerSupported(this)) {
+            finishAction(RESULT_SKIP)
+            return
+        }
 
-        supportsKeyDisabler = isKeyDisablerSupported(this)
-        navKeysItem.isVisible = supportsKeyDisabler
         navKeysItem.setOnCheckedChangeListener { isChecked ->
             SetupWizardApp.settingsBundle.putBoolean(DISABLE_NAV_KEYS, isChecked)
         }
@@ -49,36 +48,23 @@ class LineageSettingsActivity : BaseSetupWizardActivity() {
 
     override val itemEntriesResId = R.xml.lineage_settings_items
 
-    private fun buildDescription(osName: String): CharSequence =
-        TextUtils.concat(
-            getString(
-                R.string.services_full_description,
-                getString(R.string.services_pp_explanation, osName),
-                getString(R.string.services_find_privacy_policy),
-            ),
-            "\n\n",
-            getText(R.string.services_privacy_policy_uri),
-        )
-
     private fun updateDisableNavkeysOption() {
-        if (supportsKeyDisabler) {
-            val myPageBundle = SetupWizardApp.settingsBundle
-            val enabled =
-                LineageSettings.System.getIntForUser(
-                    contentResolver,
-                    LineageSettings.System.FORCE_SHOW_NAVBAR,
-                    0,
-                    UserHandle.USER_CURRENT,
-                ) != 0
-            val checked =
-                if (myPageBundle.containsKey(DISABLE_NAV_KEYS)) {
-                    myPageBundle.getBoolean(DISABLE_NAV_KEYS)
-                } else {
-                    enabled
-                }
-            navKeysItem.isChecked = checked
-            myPageBundle.putBoolean(DISABLE_NAV_KEYS, checked)
-        }
+        val myPageBundle = SetupWizardApp.settingsBundle
+        val enabled =
+            LineageSettings.System.getIntForUser(
+                contentResolver,
+                LineageSettings.System.FORCE_SHOW_NAVBAR,
+                0,
+                UserHandle.USER_CURRENT,
+            ) != 0
+        val checked =
+            if (myPageBundle.containsKey(DISABLE_NAV_KEYS)) {
+                myPageBundle.getBoolean(DISABLE_NAV_KEYS)
+            } else {
+                enabled
+            }
+        navKeysItem.isChecked = checked
+        myPageBundle.putBoolean(DISABLE_NAV_KEYS, checked)
     }
 
     companion object {

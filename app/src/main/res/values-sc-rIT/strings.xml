@@ -28,9 +28,7 @@
     <string name="update_recovery_title">Atualizatzione de recùperu de Lineage</string>
     <string name="update_recovery_full_description"><xliff:g id="recovery_update_description">%1$s</xliff:g>\n<xliff:g id="recovery_update_warning">%2$s</xliff:g></string>
     <string name="setup_services">Funtziones LineageOS</string>
-    <string name="services_pp_explanation">Custos servìtzios funtzionant pro chi potzas crèschere is funtziones de su telèfonu. Is datos s\'ant a impreare de acordu cun sa polìtica de riservadesa de <xliff:g id="name" example="LineageOS">%1$s</xliff:g>.</string>
     <string name="services_os_nav_keys_label"><b>Imprea is teclas de navigatzione in ischermu</b> imbetzes de is teclas fìsicas.</string>
-    <string name="services_full_description"><xliff:g id="pp_explanation">%1$s</xliff:g>\n<xliff:g id="pp_find">%2$s</xliff:g></string>
     <string name="setup_navigation">Navigatzione</string>
     <string name="navigation_summary">Sèbera su mètodu de navigatzione preferidu</string>
     <string name="gesture_navigation">Navigatzione gestuale</string>

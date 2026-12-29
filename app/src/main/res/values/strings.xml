@@ -85,11 +85,7 @@
 
     <!-- LineageOS features page -->
     <string name="setup_services">LineageOS features</string>
-    <string name="services_pp_explanation">These services work for you to extend the capabilities of your device. Data will be used in accordance with <xliff:g id="name" example="LineageOS">%1$s</xliff:g>\'s privacy policy.</string>
-    <string name="services_find_privacy_policy">You can read the privacy policy on another device by visiting:</string>
-    <string name="services_privacy_policy_uri" translatable="false"><b>https://lineageos.org/legal</b></string>
     <string name="services_os_nav_keys_label"><b>Use on screen navigation keys</b> instead of hardware keys.</string>
-    <string name="services_full_description"><xliff:g id="pp_explanation">%1$s</xliff:g>\n<xliff:g id="pp_find">%2$s</xliff:g></string>
 
     <!-- Navigation page -->
     <string name="setup_navigation">Navigation</string>

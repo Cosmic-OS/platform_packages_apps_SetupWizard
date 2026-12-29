@@ -57,10 +57,7 @@
     <string name="update_recovery_setting">OS と一緒に Lineage Recovery をアップデートする</string>
     <string name="update_recovery_full_description"><xliff:g id="recovery_update_description">%1$s</xliff:g>\n<xliff:g id="recovery_update_warning">%2$s</xliff:g></string>
     <string name="setup_services">LineageOS の機能</string>
-    <string name="services_pp_explanation">これらのサービスはデバイスの機能を拡張するために動作します。データは <xliff:g id="name" example="LineageOS">%1$s</xliff:g> のプライバシーポリシーに従って使用されます。</string>
-    <string name="services_find_privacy_policy">他のデバイスでプライバシーポリシーを確認するには、次のページを開いてください：</string>
     <string name="services_os_nav_keys_label">ハードウェアキーのかわりに<b>スクリーンナビゲーションキーを使用します</b>。</string>
-    <string name="services_full_description"><xliff:g id="pp_explanation">%1$s</xliff:g>\n<xliff:g id="pp_find">%2$s</xliff:g></string>
     <string name="setup_navigation">ナビゲーション</string>
     <string name="navigation_summary">優先するナビゲーション方法を選択してください</string>
     <string name="gesture_navigation">ジェスチャー ナビゲーション</string>
