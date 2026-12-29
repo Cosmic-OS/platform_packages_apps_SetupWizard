@@ -11,8 +11,6 @@ import android.animation.AnimatorListenerAdapter
 import android.animation.ValueAnimator
 import android.content.pm.ActivityInfo
 import android.content.res.Resources
-import android.graphics.BlendMode
-import android.graphics.Paint
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -52,7 +50,6 @@ class FinishActivity : BaseSetupWizardActivity() {
     private var dragStartY = 0f
     private var dragging = false
     private var revealProgress = 0f
-    private var logoPunched = false
 
     private var edgeToEdgeWallpaperBackgroundTheme: Resources.Theme? = null
     private val revealWallpaper by lazy { !SetupWizardUtils.hasLeanback(this) }
@@ -143,7 +140,6 @@ class FinishActivity : BaseSetupWizardActivity() {
             if (finishState != FinishState.NONE) {
                 return@setOnClickListener
             }
-            punchLogoOutOfBackground()
             commitReveal()
         }
     }
@@ -198,17 +194,6 @@ class FinishActivity : BaseSetupWizardActivity() {
         }
     }
 
-    private fun punchLogoOutOfBackground() {
-        if (logoPunched || !revealWallpaper) {
-            return
-        }
-        brandLogo.setLayerType(
-            View.LAYER_TYPE_HARDWARE,
-            Paint().apply { blendMode = BlendMode.DST_OUT },
-        )
-        logoPunched = true
-    }
-
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         if (finishState != FinishState.NONE || event.repeatCount != 0) {
             return super.onKeyDown(keyCode, event)
@@ -216,7 +201,6 @@ class FinishActivity : BaseSetupWizardActivity() {
         if (keyCode !in COMMIT_KEY_CODES) {
             return super.onKeyDown(keyCode, event)
         }
-        punchLogoOutOfBackground()
         commitReveal()
         return true
     }
@@ -228,7 +212,6 @@ class FinishActivity : BaseSetupWizardActivity() {
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
                 endEntranceAnimation()
-                punchLogoOutOfBackground()
                 dragStartY = event.y
                 dragging = true
                 velocityTracker = VelocityTracker.obtain()
@@ -302,12 +285,13 @@ class FinishActivity : BaseSetupWizardActivity() {
                 parentLocation[1] - backgroundLocation[1] + brandLogo.top + brandLogo.pivotY
         }
         background.holeRadius = background.fullRadius * REVEAL_OVERSHOOT * progress
+        val fade = 1f - progress
         brandLogo.apply {
             val scale = logoStartScale + (LOGO_END_SCALE - logoStartScale) * progress
             scaleX = scale
             scaleY = scale
+            alpha = fade
         }
-        val fade = 1f - progress
         swipeHintIcon.translationY = -rise(R.dimen.swipe_hint_icon_rise) * progress
         swipeHintIcon.alpha = fade
         swipeHintText.translationY = -rise(R.dimen.swipe_hint_text_rise) * progress
