@@ -26,10 +26,10 @@
     <string name="intro_restore_button">Palauta varmuuskopiosta</string>
     <string name="setup_location">Sijaintipalvelut</string>
     <string name="location_access_summary"><b>Salli sovellusten, jotka ovat kysyneet sinulta lupaa</b> käyttää sijaintitietojasi. Tämä saattaa sisältää nykyisen sijaintisi ja aiemmat sijaintisi.</string>
-    <string name="update_recovery_title">Päivitä Lineage Recovery</string>
-    <string name="update_recovery_description">Päivittää Lineage Recoveryn jokaisen päivityksen jälkeen ensimmäisellä käynnistyskerralla</string>
+    <string name="update_recovery_title">Päivitä Cosmic Recovery</string>
+    <string name="update_recovery_description">Päivittää Cosmic Recoveryn jokaisen päivityksen jälkeen ensimmäisellä käynnistyskerralla</string>
     <string name="update_recovery_warning">Recovery pävitetään kun asennus on valmis. Jos haluat säilyttää sen ennallaan, poista tämä ominaisuus käytöstä.</string>
-    <string name="update_recovery_setting">Päivitä Lineage Recovery käyttöjärjestelmän rinnalla</string>
-    <string name="setup_services">LineageOS-ominaisuudet</string>
+    <string name="update_recovery_setting">Päivitä Cosmic Recovery käyttöjärjestelmän rinnalla</string>
+    <string name="setup_services">Cosmic-OS-ominaisuudet</string>
     <string name="services_os_nav_keys_label"><b>Käytä näytön navigointipalkkia</b> fyysisten näppäinten sijaan.</string>
 </resources>

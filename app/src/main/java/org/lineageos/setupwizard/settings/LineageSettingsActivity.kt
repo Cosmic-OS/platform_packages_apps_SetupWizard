@@ -44,7 +44,7 @@ class LineageSettingsActivity : BaseSetupWizardActivity() {
 
     override val titleResId = R.string.setup_services
 
-    override val iconResId = R.drawable.logo
+    override val iconResId = R.drawable.ic_cosmic
 
     override val itemEntriesResId = R.xml.lineage_settings_items
 
