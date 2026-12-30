@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Cosmic-OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<com.google.android.setupdesign.GlifLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/setup_wizard_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        style="@style/SudContentFrame"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/base_margin_top"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/dock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/preview_margin_top"
+            android:background="@drawable/setup_item_card_background"
+            android:minHeight="@dimen/dock_height"
+            android:orientation="horizontal"
+            android:padding="@dimen/dock_padding"
+            android:tag="glass" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/dock_apps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dock_apps_margin_top"
+            android:background="@drawable/setup_item_card_background"
+            android:nestedScrollingEnabled="false"
+            android:overScrollMode="never"
+            android:paddingVertical="@dimen/dock_app_padding"
+            android:tag="glass" />
+
+    </LinearLayout>
+</com.google.android.setupdesign.GlifLayout>

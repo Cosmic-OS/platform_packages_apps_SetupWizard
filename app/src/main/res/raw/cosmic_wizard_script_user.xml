@@ -43,6 +43,12 @@
     <WizardAction
         id="theme_settings"
         wizard:uri="intent:#Intent;action=com.cosmic.setupwizard.THEME_SETTINGS;end">
+        <result wizard:action="dock_settings" />
+    </WizardAction>
+
+    <WizardAction
+        id="dock_settings"
+        wizard:uri="intent:#Intent;action=com.cosmic.setupwizard.DOCK_SETTINGS;end">
         <result wizard:action="navigation_settings" />
     </WizardAction>
 
