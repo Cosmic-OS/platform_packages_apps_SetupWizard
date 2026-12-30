@@ -15,6 +15,7 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="sudFooterBackgroundColor">@android:color/transparent</item>
         <item name="sudItemBackgroundColor">@android:color/transparent</item>
+        <item name="sudNonActionableItemBackgroundColor">@android:color/transparent</item>
     </style>
 
     <!-- TV -->

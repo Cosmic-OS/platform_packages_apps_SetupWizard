@@ -24,6 +24,11 @@ class GlassGroups(private val list: RecyclerView, private val backdrop: Backdrop
             val row = parent.getChildAt(i)
             // Headers and the room between groups have no background.
             if (row.background == null || row.height == 0) continue
+            // Only the headings of groups may be of any height. They stand on the sky.
+            if (row.minimumHeight == 0) {
+                if (!group.isEmpty) pane(count++, canvas)
+                continue
+            }
             val top = row.top + row.translationY.toInt()
             if (!group.isEmpty && top - group.bottom > near) pane(count++, canvas)
             group.union(row.left, top, row.right, top + row.height)
