@@ -19,7 +19,10 @@
     <color name="materialColorPrimary">@*android:color/system_primary_light</color>
     <color name="materialColorOnPrimary">@*android:color/system_on_primary_light</color>
 
-    <color name="finish_swipe_arrow">#B57BFF</color>
+    <!-- Under the sky, before it is drawn -->
+    <color name="sky_floor">#E9F1F6</color>
+    <color name="logo_ink">#14161D</color>
+    <color name="logo_core">#B8732E</color>
 
     <!-- TV -->
     <color name="tv_background">#000000</color>

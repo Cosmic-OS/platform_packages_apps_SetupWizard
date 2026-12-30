@@ -10,4 +10,8 @@
 
     <color name="materialColorPrimary">@*android:color/system_primary_dark</color>
     <color name="materialColorOnPrimary">@*android:color/system_on_primary_dark</color>
+
+    <color name="sky_floor">#05060A</color>
+    <color name="logo_ink">#F6F4F0</color>
+    <color name="logo_core">#EFC27A</color>
 </resources>
