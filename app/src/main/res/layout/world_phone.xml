@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Cosmic-OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<ImageView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="@dimen/world_phone_width"
+    android:layout_height="@dimen/world_phone_height"
+    android:layout_marginHorizontal="@dimen/world_phone_gap"
+    android:background="@drawable/world_phone_background"
+    android:foreground="@drawable/world_phone_frame"
+    android:scaleType="centerCrop" />

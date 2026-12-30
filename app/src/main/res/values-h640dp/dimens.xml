@@ -5,4 +5,7 @@
 -->
 <resources>
     <dimen name="preview_max_height">9999dp</dimen>
+    <dimen name="world_phone_width">158dp</dimen>
+    <dimen name="world_phone_height">334dp</dimen>
+    <dimen name="world_phone_radius">22dp</dimen>
 </resources>

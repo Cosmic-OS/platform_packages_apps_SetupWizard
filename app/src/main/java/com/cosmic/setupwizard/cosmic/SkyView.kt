@@ -31,15 +31,25 @@ class SkyView @JvmOverloads constructor(context: Context, attrs: AttributeSet? =
     /** Where the planet is. */
     var hero = CORNER
 
-    private val theme = CosmicLook.theme(context)
+    private var theme = CosmicLook.theme(context)
     private val hour = LocalTime.now().run { hour + minute / 60f }
     private val gas = RenderNode("SetupGas").apply { setUseCompositingLayer(true, null) }
     private val scope = CanvasDrawScope()
-    private val openedAt = SystemClock.uptimeMillis()
+    private var openedAt = SystemClock.uptimeMillis()
     private var drawnAt = 0L
 
     init {
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
+    }
+
+    /** Fades over to the theme the phone wears now. */
+    fun followTheme() {
+        animate().alpha(0f).setDuration(FADE).withEndAction {
+            theme = CosmicLook.theme(context)
+            openedAt = SystemClock.uptimeMillis()
+            invalidate()
+            animate().alpha(1f).setDuration(FADE)
+        }
     }
 
     override fun onDraw(canvas: Canvas) {
@@ -83,6 +93,7 @@ class SkyView @JvmOverloads constructor(context: Context, attrs: AttributeSet? =
     companion object {
         private const val FRAME = 32L
         private const val MOVES_FOR = 30_000L
+        private const val FADE = 170L
 
         /** One clock for all pages, so that the sky goes on from one to the next. */
         private var time = 12f

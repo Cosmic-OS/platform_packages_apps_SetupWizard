@@ -21,6 +21,7 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
 import androidx.appcompat.app.AppCompatActivity
+import app.cosmic.world.PhoneTheme
 import com.cosmic.setupwizard.EXTRA_ACTION_ID
 import com.cosmic.setupwizard.EXTRA_SCRIPT_URI
 import com.cosmic.setupwizard.EXTRA_USE_EXPRESSIVE_STYLE
@@ -44,6 +45,9 @@ abstract class BaseSetupWizardActivity : AppCompatActivity() {
 
     private var footerBarMixin: FooterBarMixin? = null
     private var nextFooterButton: FooterButton? = null
+
+    /** The theme this page was made with. Null where pages have no sky. */
+    protected var worn: PhoneTheme? = null
 
     private lateinit var nextIntentResultLauncher: ActivityResultLauncher<Intent>
 
@@ -81,6 +85,8 @@ abstract class BaseSetupWizardActivity : AppCompatActivity() {
     override fun onRestart() {
         if (LOGV) logActivityState("onRestart")
         super.onRestart()
+        // Somebody chose another theme and came back.
+        if (worn != null && worn != CosmicLook.theme(this)) recreate()
     }
 
     override fun onResume() {
@@ -256,6 +262,7 @@ abstract class BaseSetupWizardActivity : AppCompatActivity() {
         if (SetupWizardUtils.hasLeanback(this)) {
             template.setBackButtonVisible(false)
         } else if (template is GlifTemplate) {
+            worn = CosmicLook.theme(this)
             val sky = SkyView(this)
             requireViewById<ViewGroup>(android.R.id.content).addView(sky, 0)
             CosmicLook.dress(glifLayout, sky)

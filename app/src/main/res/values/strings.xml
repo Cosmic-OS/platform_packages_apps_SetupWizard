@@ -103,6 +103,22 @@
     <string name="light">Light</string>
     <string name="pure_black_theme">Use pure black background</string>
     <string name="theme_preview">Theme preview</string>
+    <string name="worlds_title">Choose your theme</string>
+    <string name="worlds_summary">It changes your home screen, notifications and wallpaper. You can switch any time.</string>
+    <string name="world_launchpad_note">Your apps and widgets, under our own Halley sky</string>
+    <string name="world_lyra_note">The time, held inside a glowing nebula</string>
+    <string name="world_umbra_note">A total eclipse, with a bead of light for the minute</string>
+    <string name="world_cassini_note">A ringed planet with moons you can turn</string>
+    <string name="world_europa_note">A bright world of ice that melts when you hold it</string>
+    <string name="world_voyager_note">A golden record you turn through your day</string>
+    <string name="world_cygnus_note">A black hole with your apps in its spiral</string>
+    <string name="world_olympus_note">A desert on Mars where every ridge is a day</string>
+
+    <!-- Dock page -->
+    <string name="dock_title">Choose your dock</string>
+    <string name="dock_summary">Up to <xliff:g id="number" example="5">%1$d</xliff:g> apps that stay at the bottom of your home screen, in the order you tap them</string>
+    <string name="dock_remove">Remove <xliff:g id="app" example="Phone">%1$s</xliff:g></string>
+    <string name="dock_full">Your dock is full. Remove an app first.</string>
 
     <!-- Finish Screen -->
     <string name="swipe_up_to_go_home">Swipe up to go home</string>

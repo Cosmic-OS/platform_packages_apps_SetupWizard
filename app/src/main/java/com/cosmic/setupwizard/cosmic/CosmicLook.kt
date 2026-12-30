@@ -10,6 +10,7 @@ import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.graphics.Color as AndroidColor
 import android.graphics.Typeface
+import android.provider.Settings
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AppCompatDelegate
@@ -20,6 +21,7 @@ import androidx.core.view.children
 import app.cosmic.glass.Backdrop
 import app.cosmic.glass.GlassDrawable
 import app.cosmic.world.PhoneTheme
+import app.cosmic.world.World
 import com.cosmic.setupwizard.R
 import com.google.android.setupdesign.GlifLayout
 import com.google.android.setupdesign.GlifRecyclerLayout
@@ -43,6 +45,12 @@ object CosmicLook {
         AppCompatDelegate.setDefaultNightMode(if (isLight) AppCompatDelegate.MODE_NIGHT_NO else AppCompatDelegate.MODE_NIGHT_YES)
     }
 
+    /** Lets the whole phone wear [world]. The launcher, which keeps the themes, is asked to go there on its first start. */
+    fun wear(context: Context, world: World) {
+        Settings.Secure.putString(context.contentResolver, PhoneTheme.WORN, PhoneTheme(world).toString())
+        Settings.Secure.putString(context.contentResolver, PhoneTheme.ASKED, world.id)
+    }
+
     fun typeface(context: Context): Typeface? = ResourcesCompat.getFont(context, app.cosmic.R.font.cosmic_jost)
 
     fun glass(view: View, backdrop: Backdrop): GlassDrawable {
@@ -64,7 +72,7 @@ object CosmicLook {
         if (page is GlifRecyclerLayout) page.recyclerView.addItemDecoration(GlassGroups(page.recyclerView, sky.backdrop))
     }
 
-    private fun dressCards(view: View, backdrop: Backdrop) {
+    fun dressCards(view: View, backdrop: Backdrop) {
         if (view.tag == GLASS) view.background = glass(view, backdrop)
         if (view is ViewGroup) view.children.forEach { dressCards(it, backdrop) }
     }

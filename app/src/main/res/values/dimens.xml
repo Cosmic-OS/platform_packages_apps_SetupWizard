@@ -62,4 +62,25 @@
     <dimen name="control_card_margin_top">8dp</dimen>
     <dimen name="control_card_padding_horizontal">24dp</dimen>
     <dimen name="control_card_padding_vertical">20dp</dimen>
+
+    <dimen name="world_phone_width">112dp</dimen>
+    <dimen name="world_phone_height">236dp</dimen>
+    <dimen name="world_phone_radius">16dp</dimen>
+    <dimen name="world_phone_gap">7dp</dimen>
+    <dimen name="world_row_margin_top">12dp</dimen>
+    <dimen name="world_name_margin_top">12dp</dimen>
+    <dimen name="world_name_text_size">26sp</dimen>
+    <dimen name="world_note_margin_top">2dp</dimen>
+    <dimen name="world_note_text_size">15sp</dimen>
+
+    <integer name="dock_columns">4</integer>
+    <dimen name="dock_height">80dp</dimen>
+    <dimen name="dock_padding">14dp</dimen>
+    <dimen name="dock_icon_size">52dp</dimen>
+    <dimen name="dock_apps_margin_top">16dp</dimen>
+    <dimen name="dock_app_padding">8dp</dimen>
+    <dimen name="dock_badge_room">4dp</dimen>
+    <dimen name="dock_badge_size">22dp</dimen>
+    <dimen name="dock_badge_text_size">13sp</dimen>
+    <dimen name="dock_label_text_size">13sp</dimen>
 </resources>
