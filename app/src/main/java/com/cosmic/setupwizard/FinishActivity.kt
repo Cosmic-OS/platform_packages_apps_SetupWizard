@@ -30,6 +30,8 @@ import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.cosmic.setupwizard.base.BaseSetupWizardActivity
+import com.cosmic.setupwizard.cosmic.CosmicLook
+import com.cosmic.setupwizard.cosmic.SkyView
 import com.cosmic.setupwizard.util.SetupWizardUtils
 import com.cosmic.setupwizard.widget.RevealHoleView
 import com.google.android.setupcompat.util.SystemBarHelper
@@ -92,6 +94,12 @@ class FinishActivity : BaseSetupWizardActivity() {
         brandLogo = findViewById(R.id.brand_logo)
 
         rootView.setLayerType(View.LAYER_TYPE_HARDWARE, null)
+        if (!SetupWizardUtils.hasLeanback(this)) {
+            background.addView(SkyView(this).apply { hero = SkyView.NONE })
+            swipeHintText.typeface = CosmicLook.typeface(this)
+            // Its light can't be seen on a bright sky, which keeps the plain logo.
+            if (CosmicLook.isDark(this)) brandLogo.setImageResource(R.drawable.cosmic_mark)
+        }
 
         brandLogo.scaleX = logoStartScale
         brandLogo.scaleY = logoStartScale
@@ -389,8 +397,8 @@ class FinishActivity : BaseSetupWizardActivity() {
     companion object {
         private const val TAG = "FinishActivity"
 
-        private const val MARK_CENTER_X = 264f / 512f
-        private const val MARK_CENTER_Y = 129f / 260f
+        private const val MARK_CENTER_X = 0.5f
+        private const val MARK_CENTER_Y = 0.49f
 
         private const val ENTRANCE_HINT_DELAY_MS = 150L
         private const val ENTRANCE_STAGGER_MS = 80L

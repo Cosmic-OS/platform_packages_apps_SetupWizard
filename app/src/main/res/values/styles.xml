@@ -9,6 +9,12 @@
     <style name="Theme.Setup" parent="@style/SudThemeGlifExpressive.DayNight">
         <item name="sucUsePartnerResource">true</item>
         <item name="sudUsePartnerHeavyTheme">true</item>
+        <!-- The pages let the sky through -->
+        <item name="android:windowBackground">@color/sky_floor</item>
+        <item name="android:colorBackground">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="sudFooterBackgroundColor">@android:color/transparent</item>
+        <item name="sudItemBackgroundColor">@android:color/transparent</item>
     </style>
 
     <!-- TV -->

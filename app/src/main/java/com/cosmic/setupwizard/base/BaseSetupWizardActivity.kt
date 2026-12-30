@@ -13,6 +13,7 @@ import android.os.Bundle
 import android.text.TextUtils
 import android.util.Log
 import android.view.View
+import android.view.ViewGroup
 import android.widget.Button
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResult
@@ -26,6 +27,8 @@ import com.cosmic.setupwizard.EXTRA_USE_EXPRESSIVE_STYLE
 import com.cosmic.setupwizard.EXTRA_WIZARD_BUNDLE
 import com.cosmic.setupwizard.LOGV
 import com.cosmic.setupwizard.R
+import com.cosmic.setupwizard.cosmic.CosmicLook
+import com.cosmic.setupwizard.cosmic.SkyView
 import com.cosmic.setupwizard.util.SetupWizardUtils
 import com.cosmic.setupwizard.wizardmanager.WizardManager
 import com.google.android.setupcompat.template.FooterBarMixin
@@ -252,6 +255,11 @@ abstract class BaseSetupWizardActivity : AppCompatActivity() {
         }
         if (SetupWizardUtils.hasLeanback(this)) {
             template.setBackButtonVisible(false)
+        } else if (template is GlifTemplate) {
+            val sky = SkyView(this)
+            requireViewById<ViewGroup>(android.R.id.content).addView(sky, 0)
+            CosmicLook.dress(glifLayout, sky)
+            onSkyAdded(sky)
         }
         if (itemEntriesResId != -1) {
             template.setItems(itemEntriesResId)
@@ -286,6 +294,9 @@ abstract class BaseSetupWizardActivity : AppCompatActivity() {
     protected fun scrollItemsToTop() = template.scrollItemsToTop()
 
     protected fun toggle(id: Int): SetupToggle = template.toggle(id)
+
+    /** For pages that want the planet elsewhere. */
+    protected open fun onSkyAdded(sky: SkyView) = Unit
 
     protected open val layoutResId = -1
 

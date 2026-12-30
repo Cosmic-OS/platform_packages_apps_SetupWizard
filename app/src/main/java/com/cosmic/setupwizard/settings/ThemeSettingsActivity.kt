@@ -9,11 +9,13 @@ import android.app.UiModeManager
 import android.content.res.Configuration
 import android.graphics.Outline
 import android.os.Bundle
+import android.view.ContextThemeWrapper
 import android.view.View
 import android.view.ViewOutlineProvider
 import android.widget.ImageView
 import com.cosmic.setupwizard.R
 import com.cosmic.setupwizard.base.BaseSetupWizardActivity
+import com.cosmic.setupwizard.cosmic.CosmicLook
 import com.cosmic.setupwizard.util.updateCheckedIcons
 import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.materialswitch.MaterialSwitch
@@ -33,9 +35,8 @@ class ThemeSettingsActivity : BaseSetupWizardActivity() {
         val blackTheme = findViewById<MaterialSwitch>(R.id.black_theme)
         blackThemeCard = findViewById(R.id.black_theme_card)
         roundPreviewWallpaper(findViewById(R.id.theme_preview_wallpaper))
-        val isNight =
-            (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
-                Configuration.UI_MODE_NIGHT_YES
+        val isNight = CosmicLook.isPhoneDark(this)
+        showPreview(isNight)
 
         blackTheme.isChecked =
             LineageSettings.Secure.getInt(
@@ -62,10 +63,22 @@ class ThemeSettingsActivity : BaseSetupWizardActivity() {
             val night = checkedId == R.id.mode_dark
             modeGroup.updateCheckedIcons(R.drawable.ic_check)
             setBlackThemeRevealed(night)
+            showPreview(night)
             uiModeManager.setNightModeActivated(night)
         }
 
         setBlackThemeRevealed(isNight)
+    }
+
+    private fun showPreview(night: Boolean) {
+        val mode = if (night) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO
+        val shown =
+            Configuration(resources.configuration).apply {
+                uiMode = uiMode and Configuration.UI_MODE_NIGHT_MASK.inv() or mode
+            }
+        val themed = ContextThemeWrapper(createConfigurationContext(shown), R.style.Theme_Setup)
+        findViewById<ImageView>(R.id.theme_preview_qs)
+            .setImageDrawable(themed.getDrawable(R.drawable.theme_preview_qs))
     }
 
     private fun roundPreviewWallpaper(wallpaper: ImageView) {

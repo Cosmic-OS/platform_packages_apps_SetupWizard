@@ -8,12 +8,14 @@ package com.cosmic.setupwizard
 
 import android.app.Application
 import android.app.StatusBarManager
+import android.content.res.Configuration
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemProperties
 import android.provider.Settings
 import android.util.Log
+import com.cosmic.setupwizard.cosmic.CosmicLook
 import com.cosmic.setupwizard.util.SetupWizardUtils
 
 val LOGV: Boolean = Log.isLoggable(SetupWizardApp.TAG, Log.VERBOSE)
@@ -54,6 +56,7 @@ class SetupWizardApp : Application() {
         if (LOGV) {
             Log.v(TAG, "onCreate()")
         }
+        if (!SetupWizardUtils.hasLeanback(this)) CosmicLook.followSky(this)
         statusBarManager = SetupWizardUtils.disableStatusBar(this)
         handler.postDelayed(radioTimeoutRunnable, RADIO_READY_TIMEOUT.toLong())
         if (SetupWizardUtils.hasGMS(this)) {
@@ -62,6 +65,11 @@ class SetupWizardApp : Application() {
                 Settings.Global.putInt(contentResolver, Settings.Global.ASSISTED_GPS_ENABLED, 1)
             }
         }
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        if (!SetupWizardUtils.hasLeanback(this)) CosmicLook.followSky(this)
     }
 
     companion object {

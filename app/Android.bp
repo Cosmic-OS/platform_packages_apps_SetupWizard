@@ -27,6 +27,7 @@ android_app {
         "androidx.activity_activity",
         "androidx.leanback_leanback",
         "SettingsLib",
+        "cosmiclib",
         "setupcompat",
         "setupdesign",
         "setupdesign-lottie-animation-view",

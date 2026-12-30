@@ -12,11 +12,12 @@ import android.graphics.Paint
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
 import android.util.AttributeSet
-import android.view.View
+import android.widget.FrameLayout
 import androidx.annotation.ColorInt
 import kotlin.math.hypot
 
-class RevealHoleView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
+/** What is behind the last page, and a hole in it that home is seen through. */
+class RevealHoleView(context: Context, attrs: AttributeSet?) : FrameLayout(context, attrs) {
 
     private val holePaint =
         Paint(Paint.ANTI_ALIAS_FLAG).apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.CLEAR) }
@@ -56,6 +57,7 @@ class RevealHoleView(context: Context, attrs: AttributeSet?) : View(context, att
 
     init {
         setLayerType(LAYER_TYPE_HARDWARE, null)
+        setWillNotDraw(false)
     }
 
     private companion object {
@@ -83,8 +85,10 @@ class RevealHoleView(context: Context, attrs: AttributeSet?) : View(context, att
             )
         }
 
-    override fun onDraw(canvas: Canvas) {
-        canvas.drawColor(holeBackgroundColor)
+    override fun onDraw(canvas: Canvas) = canvas.drawColor(holeBackgroundColor)
+
+    override fun dispatchDraw(canvas: Canvas) {
+        super.dispatchDraw(canvas)
         if (holeRadius > 0f) {
             canvas.drawCircle(centerX, centerY, holeRadius, holePaint)
         }
