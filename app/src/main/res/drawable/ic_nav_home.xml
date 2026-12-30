@@ -10,6 +10,6 @@
     android:viewportHeight="55">
 
     <path
-        android:fillColor="@color/finish_swipe_arrow"
+        android:fillColor="@color/logo_core"
         android:pathData="M30.5,0a27.5,27.5 0 1,0 0,55a27.5,27.5 0 1,0 0,-55Z" />
 </vector>
