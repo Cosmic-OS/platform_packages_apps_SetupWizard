@@ -18,6 +18,8 @@ import androidx.activity.OnBackPressedCallback
 import androidx.core.view.updateLayoutParams
 import com.cosmic.setupwizard.base.GlifTemplate
 import com.cosmic.setupwizard.base.SubBaseActivity
+import com.cosmic.setupwizard.cosmic.CosmicLook
+import com.cosmic.setupwizard.cosmic.SkyView
 import com.cosmic.setupwizard.system.DeviceInfoActivity
 import com.cosmic.setupwizard.util.SetupWizardUtils
 import com.google.android.material.button.MaterialButton
@@ -167,6 +169,11 @@ class WelcomeActivity : SubBaseActivity() {
             iconPadding = resources.getDimensionPixelSize(R.dimen.welcome_emergency_icon_padding)
             applyChipStyle(getString(R.string.emergency_call))
         }
+    }
+
+    override fun onSkyAdded(sky: SkyView) {
+        sky.hero = SkyView.WELCOME
+        findViewById<TextView>(R.id.welcome_title).typeface = CosmicLook.typeface(this)
     }
 
     override val layoutResId = R.layout.welcome_activity
