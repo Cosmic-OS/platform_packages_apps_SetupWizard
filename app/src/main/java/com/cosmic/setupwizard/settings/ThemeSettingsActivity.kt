@@ -6,6 +6,7 @@
 package com.cosmic.setupwizard.settings
 
 import android.app.UiModeManager
+import android.graphics.Color
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -46,6 +47,8 @@ class ThemeSettingsActivity : BaseSetupWizardActivity() {
         note = requireViewById(R.id.world_note)
         row = requireViewById(R.id.worlds)
         name.typeface = CosmicLook.typeface(this)
+        // They stand on every sky there is, some of them pale.
+        for (text in listOf(name, note)) if (Color.luminance(text.currentTextColor) > 0.5f) text.setShadowLayer(7 * resources.displayMetrics.density, 0f, 0f, SHADE)
 
         chosen = worlds.indexOfFirst { it.id == CosmicLook.theme(this).world.id }
         // The page is made again when the phone's colors arrive, maybe while somebody is on the way to the next theme.
@@ -174,6 +177,9 @@ class ThemeSettingsActivity : BaseSetupWizardActivity() {
     companion object {
         private const val SHOWN = "shown"
         private const val FADE = 170L
+
+        /** Behind pale text. */
+        private const val SHADE = 0x8C000000.toInt()
 
         private fun pictureOf(world: World) =
             when (world.id) {

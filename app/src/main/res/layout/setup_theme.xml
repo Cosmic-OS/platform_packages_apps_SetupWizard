@@ -41,7 +41,7 @@
             android:accessibilityLiveRegion="polite"
             android:gravity="center_horizontal"
             android:minLines="2"
-            android:textColor="?android:attr/textColorSecondary"
+            android:textColor="?android:attr/textColorPrimary"
             android:textSize="@dimen/world_note_text_size" />
 
         <FrameLayout
