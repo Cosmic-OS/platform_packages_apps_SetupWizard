@@ -14,45 +14,39 @@
 -->
 <WizardScript xmlns:wizard="http://schemas.android.com/apk/res/com.google.android.setupwizard"
     wizard:version="2">
+    <!--
+        Google's setup app runs this list, and ours are its first and last pages, as phone makers do it. It may start before
+        storage is unlocked, when none of our pages can be opened yet, so that is waited for first. The theme is asked
+        for early: everything after it wears its colours.
+    -->
     <WizardAction
         id="oem_pre_setup"
-        wizard:uri="intent:#Intent;action=com.android.setupwizard.OEM_PRE_SETUP;end" />
+        wizard:uri="intent:#Intent;action=com.android.setupwizard.OEM_PRE_SETUP;end">
+        <result wizard:action="check_user_unlock" />
+    </WizardAction>
+    <WizardAction
+        id="check_user_unlock"
+        wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.CHECK_USER_UNLOCK;end">
+        <result wizard:action="welcome" />
+    </WizardAction>
     <WizardAction
         id="welcome"
-        wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.WELCOME;end">
+        wizard:uri="intent:#Intent;package=com.cosmic.setupwizard;action=com.cosmic.setupwizard.COSMIC_WELCOME;end">
         <result
             wizard:action="check_user_unlock_qr"
             wizard:name="start_qr_provision"
             wizard:resultCode="101" />
-        <result
-            wizard:action="check_user_unlock_dpm_user_complete"
-            wizard:name="dpm_user_complete"
-            wizard:resultCode="111" />
-        <result
-            wizard:action="check_user_unlock_dpm_user_complete"
-            wizard:name="dpm_profile_complete"
-            wizard:resultCode="112" />
-        <result
-            wizard:action="check_user_unlock_work_setup_interrupted_qr_scan"
-            wizard:name="check_user_unlock_work_setup_interrupted_qr_scan"
-            wizard:resultCode="114" />
-        <result
-            wizard:action="check_user_unlock_work_setup_interrupted_consumer_flow"
-            wizard:name="check_user_unlock_work_setup_interrupted_consumer_flow"
-            wizard:resultCode="115" />
-        <result
-            wizard:action="check_user_unlock_nfc"
-            wizard:name="check_user_unlock_nfc"
-            wizard:resultCode="124" />
-        <result
-            wizard:action="check_user_unlock_work_setup_interrupted_nfc_tap"
-            wizard:name="check_user_unlock_work_setup_interrupted_nfc_tap"
-            wizard:resultCode="125" />
-        <result
-            wizard:action="check_user_unlock_fail_provisioning"
-            wizard:name="provisioning_extras_not_saved"
-            wizard:resultCode="128" />
-        <result wizard:action="check_user_unlock" />
+        <result wizard:action="locale" />
+    </WizardAction>
+    <WizardAction
+        id="locale"
+        wizard:uri="intent:#Intent;package=com.cosmic.setupwizard;action=com.cosmic.setupwizard.COSMIC_LOCALE;end">
+        <result wizard:action="theme_settings" />
+    </WizardAction>
+    <WizardAction
+        id="theme_settings"
+        wizard:uri="intent:#Intent;package=com.cosmic.setupwizard;action=com.cosmic.setupwizard.THEME_SETTINGS;end">
+        <result wizard:action="slots_selection" />
     </WizardAction>
     <WizardAction
         id="check_user_unlock_fail_provisioning"
@@ -120,9 +114,6 @@
         wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.CHECK_USER_UNLOCK;end">
         <result wizard:action="oem_post_setup" />
     </WizardAction>
-    <WizardAction
-        id="check_user_unlock"
-        wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.CHECK_USER_UNLOCK;end" />
     <WizardAction
         id="slots_selection"
         wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.SLOTS_SELECTION;end">
@@ -304,14 +295,8 @@
     <WizardAction
         id="cosmic_settings"
         wizard:uri="intent:#Intent;package=com.cosmic.setupwizard;action=com.cosmic.setupwizard.COSMIC_SETTINGS;end">
-        <result wizard:action="theme_settings" />
-    </WizardAction>
-    <WizardAction
-        id="theme_settings"
-        wizard:uri="intent:#Intent;package=com.cosmic.setupwizard;action=com.cosmic.setupwizard.THEME_SETTINGS;end">
         <result wizard:action="dock_settings" />
     </WizardAction>
-
     <WizardAction
         id="dock_settings"
         wizard:uri="intent:#Intent;package=com.cosmic.setupwizard;action=com.cosmic.setupwizard.DOCK_SETTINGS;end">

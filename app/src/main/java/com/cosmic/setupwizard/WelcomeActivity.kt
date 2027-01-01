@@ -30,6 +30,9 @@ import com.google.android.setupdesign.template.FloatingBackButtonMixin
 
 class WelcomeActivity : SubBaseActivity() {
 
+    /** Work phones are set up with a QR code after six taps, as on every phone with Google's setup app. */
+    private var titleTaps = 0
+
     private val isSkipAvailable: Boolean
         get() = Build.TYPE == "eng"
 
@@ -68,6 +71,11 @@ class WelcomeActivity : SubBaseActivity() {
             } else {
                 getString(R.string.setup_welcome_message, getString(R.string.os_name))
             }
+        if (SetupWizardUtils.isOwner() && SetupWizardUtils.hasGMS(this)) {
+            welcomeTitle.setOnClickListener {
+                if (++titleTaps == QR_TAPS) nextAction(RESULT_QR_PROVISION)
+            }
+        }
     }
 
     private fun fitBrandLogoToViewport() {
@@ -181,6 +189,8 @@ class WelcomeActivity : SubBaseActivity() {
     override val titleResId = -1
 
     companion object {
+        private const val QR_TAPS = 6
+        private const val RESULT_QR_PROVISION = 101
         private const val ACTION_ACCESSIBILITY_SETTINGS =
             "android.settings.ACCESSIBILITY_SETTINGS_FOR_SUW"
     }

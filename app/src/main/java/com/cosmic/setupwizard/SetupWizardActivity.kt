@@ -21,7 +21,8 @@ class SetupWizardActivity : AppCompatActivity() {
         if (LOGV) {
             Log.v(TAG, "onCreate savedInstanceState=$savedInstanceState")
         }
-        if (SetupWizardUtils.hasLeanback(this) && SetupWizardUtils.hasGMS(this)) {
+        // Google's setup app runs our pages then, see wizard_script.xml.
+        if (SetupWizardUtils.hasGMS(this)) {
             finish()
             return
         }

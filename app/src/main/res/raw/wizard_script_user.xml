@@ -14,9 +14,31 @@
 -->
 <WizardScript xmlns:wizard="http://schemas.android.com/apk/res/com.google.android.setupwizard"
     wizard:version="2">
+    <!--
+        Google's setup app runs this list, and ours are its first and last pages, as phone makers do it. It may start before
+        storage is unlocked, when none of our pages can be opened yet, so that is waited for first. The theme is asked
+        for early: everything after it wears its colours.
+    -->
     <WizardAction
         id="oem_pre_setup"
-        wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.OEM_PRE_SETUP;end" />
+        wizard:uri="intent:#Intent;action=com.android.setupwizard.OEM_PRE_SETUP;end">
+        <result wizard:action="check_user_unlock_first" />
+    </WizardAction>
+    <WizardAction
+        id="check_user_unlock_first"
+        wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.CHECK_USER_UNLOCK;end">
+        <result wizard:action="welcome" />
+    </WizardAction>
+    <WizardAction
+        id="welcome"
+        wizard:uri="intent:#Intent;package=com.cosmic.setupwizard;action=com.cosmic.setupwizard.COSMIC_WELCOME;end">
+        <result wizard:action="theme_settings" />
+    </WizardAction>
+    <WizardAction
+        id="theme_settings"
+        wizard:uri="intent:#Intent;package=com.cosmic.setupwizard;action=com.cosmic.setupwizard.THEME_SETTINGS;end">
+        <result wizard:action="secondary_user_warning" />
+    </WizardAction>
     <WizardAction
         id="secondary_user_warning"
         wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.USER_WARNING;end">
@@ -135,7 +157,19 @@
     </WizardAction>
     <WizardAction
         id="oem_post_setup"
-        wizard:uri="intent:#Intent;package=com.cosmic.setupwizard;action=com.cosmic.setupwizard.COSMIC_SETUP_COMPLETE;end" />
+        wizard:uri="intent:#Intent;package=com.cosmic.setupwizard;action=com.cosmic.setupwizard.DOCK_SETTINGS;end">
+        <result wizard:action="navigation_settings" />
+    </WizardAction>
+    <WizardAction
+        id="navigation_settings"
+        wizard:uri="intent:#Intent;package=com.cosmic.setupwizard;action=com.cosmic.setupwizard.NAVIGATION_SETTINGS;end">
+        <result wizard:action="finish" />
+    </WizardAction>
+    <WizardAction
+        id="finish"
+        wizard:uri="intent:#Intent;package=com.cosmic.setupwizard;action=com.cosmic.setupwizard.COSMIC_SETUP_COMPLETE;end">
+        <result wizard:action="kid_post_setup" />
+    </WizardAction>
     <WizardAction
         id="kid_post_setup"
         wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.KID_POST_SETUP;end" />

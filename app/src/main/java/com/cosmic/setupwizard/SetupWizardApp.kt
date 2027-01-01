@@ -17,6 +17,7 @@ import android.provider.Settings
 import android.util.Log
 import com.cosmic.setupwizard.cosmic.CosmicLook
 import com.cosmic.setupwizard.util.SetupWizardUtils
+import com.cosmic.setupwizard.wizardmanager.WizardManager
 
 val LOGV: Boolean = Log.isLoggable(SetupWizardApp.TAG, Log.VERBOSE)
 
@@ -61,6 +62,8 @@ class SetupWizardApp : Application() {
         handler.postDelayed(radioTimeoutRunnable, RADIO_READY_TIMEOUT.toLong())
         if (SetupWizardUtils.hasGMS(this)) {
             SetupWizardUtils.disableHome(this)
+            // Google's setup app decides which page comes next.
+            SetupWizardUtils.disableComponent(this, WizardManager::class.java)
             if (SetupWizardUtils.isOwner()) {
                 Settings.Global.putInt(contentResolver, Settings.Global.ASSISTED_GPS_ENABLED, 1)
             }
