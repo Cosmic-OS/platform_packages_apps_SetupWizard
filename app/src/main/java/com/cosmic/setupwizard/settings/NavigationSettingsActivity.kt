@@ -16,6 +16,7 @@ import com.cosmic.setupwizard.NAVIGATION_OPTION_KEY
 import com.cosmic.setupwizard.R
 import com.cosmic.setupwizard.SetupWizardApp
 import com.cosmic.setupwizard.base.BaseSetupWizardActivity
+import com.cosmic.setupwizard.cosmic.CosmicLook
 import com.cosmic.setupwizard.util.SetupWizardUtils
 import com.cosmic.setupwizard.util.updateCheckedIcons
 import com.google.android.material.button.MaterialButton
@@ -48,6 +49,8 @@ class NavigationSettingsActivity : BaseSetupWizardActivity() {
         val gestureButton = findViewById<MaterialButton>(R.id.mode_gesture)
         val swKeysButton = findViewById<MaterialButton>(R.id.mode_sw_keys)
         val navigationIllustration = findViewById<LottieAnimationView>(R.id.navigation_illustration)
+        // Each picture comes with its own colours.
+        navigationIllustration.addLottieOnCompositionLoadedListener { CosmicLook.dye(navigationIllustration) }
         hideGesturalHint = findViewById(R.id.hide_navigation_hint)
         hideGesturalHintCard = findViewById(R.id.hide_navigation_hint_card)
 
