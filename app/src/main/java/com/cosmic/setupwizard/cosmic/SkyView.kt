@@ -8,9 +8,13 @@ package com.cosmic.setupwizard.cosmic
 import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.SystemClock
 import android.util.AttributeSet
 import android.view.View
+import android.view.Window
+import android.view.WindowManager
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Canvas as ComposeCanvas
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
@@ -20,6 +24,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import app.cosmic.glass.Backdrop
 import app.cosmic.sky.Scenery
 import app.cosmic.world.Hero
+import app.cosmic.world.PhoneTheme
 import app.cosmic.world.drawAwayGas
 import app.cosmic.world.drawAwayWorld
 import java.time.LocalTime
@@ -32,13 +37,24 @@ class SkyView @JvmOverloads constructor(context: Context, attrs: AttributeSet? =
     var hero = CORNER
 
     private var theme = CosmicLook.theme(context)
-    private val hour = LocalTime.now().run { hour + minute / 60f }
     private val scope = CanvasDrawScope()
     private var openedAt = SystemClock.uptimeMillis()
-    private var drawnAt = 0L
 
     init {
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
+    }
+
+    private val place = IntArray(2)
+
+    /** Whether the wallpaper draws the sky, and this only keeps it for the glass. */
+    private var isBehind = false
+
+    /** Leaves the sky to the wallpaper, which doesn't move when pages come and go. */
+    fun leaveToWallpaper(window: Window) {
+        if (hero !== CORNER || !SkyWallpaper.isUp) return
+        isBehind = true
+        window.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER)
     }
 
     /** Fades over to the theme the phone wears now. */
@@ -53,19 +69,17 @@ class SkyView @JvmOverloads constructor(context: Context, attrs: AttributeSet? =
 
     override fun onDraw(canvas: Canvas) {
         if (width == 0 || height == 0) return
-        val now = SystemClock.uptimeMillis()
-        if (drawnAt != 0L) time += ((now - drawnAt) / 1000f).coerceAtMost(0.1f)
-        drawnAt = now
-        backdrop.record(canvas, this, width, height, resources.displayMetrics.density) { sky ->
-            draw(sky) { drawAwayGas(theme, time, hour) }
-            draw(sky) { drawAwayWorld(theme, time, hour, hero = hero) }
+        val density = resources.displayMetrics.density
+        val sky = { canvas: Canvas -> paint(context, scope, canvas, width, height, theme, hero) }
+        if (isBehind) {
+            getLocationOnScreen(place)
+            backdrop.hold(place[0], place[1], width, height, density, sky)
+        } else {
+            backdrop.record(canvas, this, width, height, density, sky = sky)
         }
         // Somebody may leave the phone at a page for long, so the sky comes to rest.
-        if (ValueAnimator.areAnimatorsEnabled() && now - openedAt < MOVES_FOR) postInvalidateDelayed(FRAME) else drawnAt = 0
+        if (moves(theme) && SystemClock.uptimeMillis() - openedAt < MOVES_FOR) postInvalidateDelayed(FRAME)
     }
-
-    private fun draw(canvas: Canvas, what: DrawScope.() -> Unit) =
-        scope.draw(Density(context), LayoutDirection.Ltr, ComposeCanvas(canvas), Size(width.toFloat(), height.toFloat()), what)
 
     /** A picture of the sky has arrived. */
     private val again = { invalidate() }
@@ -82,14 +96,33 @@ class SkyView @JvmOverloads constructor(context: Context, attrs: AttributeSet? =
     }
 
     companion object {
-        private const val FRAME = 32L
-        private const val MOVES_FOR = 30_000L
+        const val FRAME = 32L
+        const val MOVES_FOR = 30_000L
         private const val FADE = 170L
 
-        /** One clock for all pages, so that the sky goes on from one to the next. */
+        /** One clock for all pages and the wallpaper, so that the sky goes on from one to the next. */
         private var time = 12f
+        private var toldAt = 0L
 
-        private val CORNER = Hero(0.92f, 0.70f, 0.44f)
+        private fun tellTime(): Float {
+            val now = SystemClock.uptimeMillis()
+            time += ((now - toldAt) / 1000f).coerceAtMost(0.1f)
+            toldAt = now
+            return time
+        }
+
+        fun moves(theme: PhoneTheme) = theme.motion.pace > 0 && ValueAnimator.areAnimatorsEnabled()
+
+        fun paint(context: Context, scope: CanvasDrawScope, canvas: Canvas, width: Int, height: Int, theme: PhoneTheme, hero: Hero) {
+            val time = tellTime()
+            val hour = LocalTime.now().run { hour + minute / 60f }
+            fun draw(what: DrawScope.() -> Unit) =
+                scope.draw(Density(context), LayoutDirection.Ltr, ComposeCanvas(canvas), Size(width.toFloat(), height.toFloat()), what)
+            draw { drawAwayGas(theme, time, hour) }
+            draw { drawAwayWorld(theme, time, hour, hero = hero) }
+        }
+
+        val CORNER = Hero(0.92f, 0.70f, 0.44f)
 
         /** Behind the astronaut. */
         val WELCOME = Hero(0.5f, 0.36f, 0.36f)

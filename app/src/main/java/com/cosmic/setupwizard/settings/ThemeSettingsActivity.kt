@@ -5,7 +5,6 @@
 
 package com.cosmic.setupwizard.settings
 
-import android.app.UiModeManager
 import android.graphics.Color
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -30,7 +29,6 @@ import kotlin.math.abs
 /** One of our eight themes for the whole phone. The page itself wears whichever is in the middle. */
 class ThemeSettingsActivity : BaseSetupWizardActivity() {
 
-    private val uiModeManager by lazy { getSystemService(UiModeManager::class.java) }
     private val worlds = Worlds.all
     private val snap = LinearSnapHelper()
 
@@ -100,12 +98,12 @@ class ThemeSettingsActivity : BaseSetupWizardActivity() {
 
     private fun setUpMode() {
         val modes = requireViewById<MaterialButtonToggleGroup>(R.id.theme_mode_group)
-        modes.check(if (CosmicLook.isPhoneDark(this)) R.id.mode_dark else R.id.mode_light)
+        modes.check(if (CosmicLook.isDarkChosen(this)) R.id.mode_dark else R.id.mode_light)
         modes.updateCheckedIcons(R.drawable.ic_check)
         modes.addOnButtonCheckedListener { _, checkedId, checked ->
             if (!checked) return@addOnButtonCheckedListener
             modes.updateCheckedIcons(R.drawable.ic_check)
-            uiModeManager.setNightModeActivated(checkedId == R.id.mode_dark)
+            CosmicLook.chooseMode(this, dark = checkedId == R.id.mode_dark)
         }
     }
 

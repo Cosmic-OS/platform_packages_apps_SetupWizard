@@ -34,6 +34,7 @@ import android.telephony.TelephonyManager.PHONE_TYPE_GSM
 import android.util.Log
 import android.view.WindowManagerPolicyConstants.NAV_BAR_MODE_GESTURAL
 import android.view.WindowManagerPolicyConstants.NAV_BAR_MODE_GESTURAL_OVERLAY
+import com.cosmic.setupwizard.cosmic.CosmicLook
 import com.cosmic.setupwizard.DISABLE_NAV_KEYS
 import com.cosmic.setupwizard.ENABLE_RECOVERY_UPDATE
 import com.cosmic.setupwizard.LOGV
@@ -214,6 +215,7 @@ object SetupWizardUtils {
             )
         }
         restoreWallpaperColorSource(contentResolver)
+        CosmicLook.settleMode(context)
         Settings.Secure.putInt(contentResolver, Settings.Secure.USER_SETUP_COMPLETE, 1)
         if (hasLeanback(context)) {
             Settings.Secure.putInt(contentResolver, Settings.Secure.TV_USER_SETUP_COMPLETE, 1)

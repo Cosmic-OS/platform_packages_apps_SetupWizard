@@ -16,6 +16,7 @@ import android.os.SystemProperties
 import android.provider.Settings
 import android.util.Log
 import com.cosmic.setupwizard.cosmic.CosmicLook
+import com.cosmic.setupwizard.cosmic.SkyWallpaper
 import com.cosmic.setupwizard.util.SetupWizardUtils
 import com.cosmic.setupwizard.wizardmanager.WizardManager
 
@@ -58,6 +59,7 @@ class SetupWizardApp : Application() {
             Log.v(TAG, "onCreate()")
         }
         if (!SetupWizardUtils.hasLeanback(this)) CosmicLook.followSky(this)
+        SkyWallpaper.put(this)
         statusBarManager = SetupWizardUtils.disableStatusBar(this)
         handler.postDelayed(radioTimeoutRunnable, RADIO_READY_TIMEOUT.toLong())
         if (SetupWizardUtils.hasGMS(this)) {

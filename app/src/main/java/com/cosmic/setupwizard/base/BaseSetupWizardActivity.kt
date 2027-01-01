@@ -267,6 +267,7 @@ abstract class BaseSetupWizardActivity : AppCompatActivity() {
             requireViewById<ViewGroup>(android.R.id.content).addView(sky, 0)
             CosmicLook.dress(glifLayout, sky)
             onSkyAdded(sky)
+            sky.leaveToWallpaper(window)
         }
         if (itemEntriesResId != -1) {
             template.setItems(itemEntriesResId)
